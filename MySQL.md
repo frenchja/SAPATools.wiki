@@ -20,7 +20,7 @@ write.csv(my.data, file='~/SAPA.csv')
 
 ## Frequent Issues
 
-**But I can't script this!**  Yes you can.  Read the function documentation.  
+**But I can't script this!**  Yes, you can.  Read the function documentation.  
 
 For example, if you know you'll consistently run this script from [Hardin](http://www.it.northwestern.edu/research/sscc/), be sure to set the MySQL user, MySQL password, and your SSH NetID ahead of time:
 ```r
