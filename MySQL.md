@@ -11,6 +11,9 @@ my.data <- get.sapa()
 ```
 
 Last, save your data.frame to a csv, if desired
+```r
+write.csv(my.data, file='~/SAPA.csv')
+```
 
 Frequent Issues
 ====
