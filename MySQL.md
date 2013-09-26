@@ -1,5 +1,9 @@
 Downloading from MySQL assumes you're from a secure location (i.e., Revelle or Hardin) or that you're able to maintain a stable SSH connection to SAPA.  If you're on terrible wifi or low-bandwidth, you won't be able to download all of the SAPA data. **This isn't a bug.**  SAPA Tools is not meant to be run from poor Internet.  Run the package from Hardin or Revelle.
 
+Minimalistic use case
+=======
+If you run the following example, you'll get many prompts to select your database, which table you want, and enter the username.  You can input these as arguments to avoid the prompts.  However, if you don't remember the table structure or databases, they're very useful.  
+
 First, establish a MySQL connection to the SAPA database using the `sapa.db()` function.
 ```r
 con.active <- sapa.db(user=...,password=...)
