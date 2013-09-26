@@ -1,4 +1,4 @@
-SAPA Tools use cases
+Use Cases
 =========
 
 * [[Downloading SAPA from MySQL|MySQL]]
