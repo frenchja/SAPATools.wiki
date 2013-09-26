@@ -1,5 +1,5 @@
 SAPA Tools use cases
 =========
 
-* Downloading SAPA from MySQL
-* Scraping SAPA from HTML
+* [Downloading SAPA from MySQL](MySQL)
+* [Scraping SAPA from HTML](Scraping)
