@@ -1,0 +1,36 @@
+Downloading from MySQL assumes you're from a secure location (i.e., Revelle or Hardin) or that you're able to maintain a stable SSH connection to SAPA.  If you're on terrible wifi or low-bandwidth, you won't be able to download all of the SAPA data. **This isn't a bug.**  SAPA Tools is not meant to be run from poor Internet.  Run the package from Hardin or Revelle.
+
+First, establish a MySQL connection to the SAPA database using the `sapa.db()` function.
+```r
+con.active <- sapa.db(user=...,password=...)
+```
+
+Next, select your tables and convert them to an R data.frame using the `get.sapa()` function.
+```r
+my.data <- get.sapa()
+```
+
+Last, save your data.frame to a csv, if desired
+
+Frequent Issues
+====
+
+**But I can't script this!**  Yes you can.  Read the function documentation.  
+
+For example, if you know you'll consistently run this script from Hardin, be sure to set the MySQL user, MySQL password, and your SSH NetID ahead of time:
+```r
+con.active <- sapa.db(database='SAPAactive',user='username',password='secret',ssh.user='NetID')
+```
+
+Next, explicitly set the arguments in `get.sapa()` so that it already knows your desired table and whether you want to save it as a file:
+```r
+# user and password will be redundant if you correctly set them in sapa.db()
+# Not that con.active isn't in quotes.  That's because it's an object, established above.
+my.data <- get.sapa(table.name='TAIE',con=con.active,
+    filename='~/SAPA.Rdata',write=TRUE,user='user',password='secret')
+```
+
+**I still get a prompt!**  There are three reasons you may have gotten a prompt:
+1. You don't have [SSH passwordless login](http://www.debian-administration.org/articles/152) enabled.  Again, I'm prompting you for a password so that the program doesn't break.  
+2. You forgot to set a function argument.  Read the documentation to make sure you're specifying *which* database and *which* MySQL table you want.
+3. You found a bug.  [Report it, please](https://github.com/frenchja/SAPATools/issues).
