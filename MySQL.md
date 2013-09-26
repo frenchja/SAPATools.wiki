@@ -31,7 +31,7 @@ con.active <- sapa.db(database='SAPAactive', user='username', password='secret',
 Next, explicitly set the arguments in `get.sapa()` so that it already knows your desired table and whether you want to save it as a file:
 ```r
 # user and password will be redundant if you correctly set them in sapa.db()
-# Not that con.active isn't in quotes.  That's because it's an object, established above.
+# Note that con.active isn't in quotes.  That's because it's an R object, established above.
 my.data <- get.sapa(table.name='TAIE', con=con.active,
     filename='~/SAPA.Rdata', write=TRUE, user='user', password='secret')
 ```
