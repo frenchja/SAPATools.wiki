@@ -43,11 +43,8 @@ my.data <- get.sapa(table.name='TAIE', con=con.active,
 
 **I still get a prompt!**  There are three reasons you may have gotten a prompt:
 
-1. You don't have [SSH passwordless login](http://www.debian-administration.org/articles/152) enabled.  Again, I'm prompting you for a password so that the program doesn't break.  [`ssh-copy-id`](http://www.commandlinefu.com/commands/view/188/copy-your-ssh-public-key-to-a-server-from-a-machine-that-doesnt-have-ssh-copy-id) will help you do this. Homebrew has made the installation of `ssh-copy-id` incredibly easy: `brew install ssh-copy-id`.
-```bash
-test
-```
+1. You don't have [SSH passwordless login](http://www.debian-administration.org/articles/152) enabled.  Again, I'm prompting you for a password so that the program doesn't break.  [`ssh-copy-id`](http://www.commandlinefu.com/commands/view/188/copy-your-ssh-public-key-to-a-server-from-a-machine-that-doesnt-have-ssh-copy-id) will help you do this. [Homebrew](http://brew.sh/) has made the installation of `ssh-copy-id` incredibly easy: `brew install ssh-copy-id && ssh-copy-id NetID@revelle.ci.northwestern.edu`.
 
-2. You forgot to set a function argument.  Read the documentation to make sure you're specifying *which* database and *which* MySQL table you want.
+2. You forgot to set a function argument.  Read the documentation to make sure you're specifying *which* database and *which* MySQL table you want. If you set the function arguments, it *shouldn't* prompt you.
 
 3. You found a bug.  [Report it, please](https://github.com/frenchja/SAPATools/issues).
