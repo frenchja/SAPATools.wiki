@@ -48,3 +48,20 @@ my.data <- get.sapa(table.name='TAIE', con=con.active,
 2. You forgot to set a function argument.  Read the documentation to make sure you're specifying *which* database and *which* MySQL table you want. If you set the function arguments, it *shouldn't* prompt you.
 
 3. You found a bug.  [Report it, please](https://github.com/frenchja/SAPATools/issues).
+
+## Full Example Script
+```r
+#!/usr/bin/env Rscript
+# Author:  Jason A. French
+library(SAPATools)
+
+# Establish SSH Tunnel
+# Example assumes you've setup passwordless login.  Otherwise set ssh.pass = ''
+# Example assumes you're on-campus. Otherwise vpn.check should be TRUE
+check.location(ssh.user = 'NetID', vpn.check = FALSE, ssh.tunnel = TRUE)
+
+con.active <- sapa.db(user = ..., password = ..., database = 'SAPAactive')
+data <- get.sapa(tablename = 'TAIE....', con = con.active)
+save(data, file = "SAPA.Rdata")
+kill.tunnel()
+```
