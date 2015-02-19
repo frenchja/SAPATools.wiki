@@ -3,31 +3,32 @@ Downloading from MySQL assumes you're from a secure location (i.e., Revelle or H
 ## Minimalistic Use Case
 If you run the following example, you'll get many prompts to select your database, which table you want, and enter the username.  You can input these as arguments to avoid the prompts.  However, if you don't remember the table structure or databases, they're very useful.  
 
-1. Establish a MySQL connection to the SAPA database using the `sapa.db()` function:
+* Establish a MySQL connection to the SAPA database using the `sapa.db()` function:
 ```r
+# sapa.db() calls check.location() and establishes and ssh.tunnel if necessary.
 con.active <- sapa.db(user=..., password=...)
 ```
-2. Select your tables and convert them to an R data.frame using the `get.sapa()` function:
+
+* Select your tables and convert them to an R data.frame using the `get.sapa()` function:
 ```r
 my.data <- get.sapa()
 ```
-3. Save your data.frame to a CSV, if desired.  Although .RData is a much better choice thanks to native gzipping:
+* Save your data.frame to a CSV, if desired.  Although .RData is a much better choice thanks to native gzipping:
 ```r
 write.csv(my.data, file='~/SAPA.csv')
 ```
 
-4. Close the SSH tunnel, if used:
+* Close the SSH tunnel, if used:
 ```r
 kill.tunnel()
 ```
 
 ## Frequent Issues
 
-**Can I script this?**  Absolutely!  Read the function documentation.  
+**Can I script this?**  Absolutely!  Read the function documentation first.
 
 For example, if you know you'll consistently run this script from [Hardin](http://www.it.northwestern.edu/research/sscc/), be sure to set the MySQL user, MySQL password, and your SSH NetID ahead of time:
 ```r
-# sapa.db() calls check.location() and establishes and ssh.tunnel if necessary.
 con.active <- sapa.db(database = 'SAPAactive', user = 'username', password = 'secret',
     ssh.user = 'NetID')
 ```
@@ -42,6 +43,11 @@ my.data <- get.sapa(table.name='TAIE', con=con.active,
 
 **I still get a prompt!**  There are three reasons you may have gotten a prompt:
 
-1. You don't have [SSH passwordless login](http://www.debian-administration.org/articles/152) enabled.  Again, I'm prompting you for a password so that the program doesn't break.  [`ssh-copy-id`](http://www.commandlinefu.com/commands/view/188/copy-your-ssh-public-key-to-a-server-from-a-machine-that-doesnt-have-ssh-copy-id) will help you do this.
+1. You don't have [SSH passwordless login](http://www.debian-administration.org/articles/152) enabled.  Again, I'm prompting you for a password so that the program doesn't break.  [`ssh-copy-id`](http://www.commandlinefu.com/commands/view/188/copy-your-ssh-public-key-to-a-server-from-a-machine-that-doesnt-have-ssh-copy-id) will help you do this. Homebrew has made the installation of `ssh-copy-id` incredibly easy: `brew install ssh-copy-id`.
+```bash
+test
+```
+
 2. You forgot to set a function argument.  Read the documentation to make sure you're specifying *which* database and *which* MySQL table you want.
+
 3. You found a bug.  [Report it, please](https://github.com/frenchja/SAPATools/issues).
