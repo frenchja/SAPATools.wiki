@@ -7,12 +7,10 @@ If you run the following example, you'll get many prompts to select your databas
 ```r
 con.active <- sapa.db(user=..., password=...)
 ```
-
 2. Select your tables and convert them to an R data.frame using the `get.sapa()` function:
 ```r
 my.data <- get.sapa()
 ```
-
 3. Save your data.frame to a CSV, if desired.  Although .RData is a much better choice thanks to native gzipping:
 ```r
 write.csv(my.data, file='~/SAPA.csv')
